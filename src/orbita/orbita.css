@@ -819,3 +819,10 @@ html:has(body.ob-page) {
     font-size: 15px;
   }
 }
+
+.ob-film-copy .ob-film-credit {
+  font-size: 12px;
+  max-width: none;
+  margin: 16px 0 0;
+  color: #a3aaba;
+}

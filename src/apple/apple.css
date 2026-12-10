@@ -906,3 +906,12 @@ button.ap-link::after {
   font-size: 15px;
   padding: 0 16px;
 }
+
+/* credit line under a film chapter (e.g. who produced the scan) */
+.ap-film-copy .ap-film-credit {
+  max-width: none;
+  margin: 18px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55);
+}

@@ -21,7 +21,7 @@ const copy = {
     pause: 'Pausar video',
     play: 'Reproducir video',
     films: [
-      { i: '01', eyebrow: 'Gemelo digital', title: 'Un edificio de Los Andes reconstruido a partir de un escaneo LiDAR', desc: 'La nube de puntos LiDAR del edificio ML y su entorno, convertida en Gaussian splats: un modelo fotorrealista que se recorre en el navegador, incluso desde el celular, con niveles de detalle por streaming.', id: 'lidar', url: 'https://sinergialidar.cuadreb.com/movil/?e=edificio_ml_ia', cta: 'Abrir el modelo 3D' },
+      { i: '01', eyebrow: 'Gemelo digital', title: 'Un edificio de Los Andes reconstruido a partir de un escaneo LiDAR', desc: 'La nube de puntos LiDAR del edificio ML y su entorno, convertida en Gaussian splats: un modelo fotorrealista que se recorre en el navegador, incluso desde el celular, con niveles de detalle por streaming.', id: 'lidar', url: 'https://sinergialidar.cuadreb.com/movil/?e=edificio_ml_ia', cta: 'Abrir el modelo 3D', credit: 'Créditos del escaneo LiDAR: Universidad de los Andes · Laboratorio GeoIngenIA' },
       { i: '02', eyebrow: 'Robótica de inspección', title: 'Robots humanoides entrenados para inspeccionar edificaciones', desc: 'Unitree G1 entrenado con aprendizaje por refuerzo en Isaac Lab: marcha, recuperación tras caídas y ensayos en una oficina fotorrealista.', id: 'robot', url: '#laboratorio', cta: 'Ver los ensayos' },
       { i: '03', eyebrow: 'Ciudad', title: 'Bogotá completa en 3D a partir de datos abiertos', desc: '1,77 millones de edificaciones, red de acueducto, arbolado y transporte integrados en un visor web con WebGL y WebGPU.', id: 'bogota3d', url: 'https://sinergiabogota3d.cuadreb.com/', cta: 'Abrir Bogotá 3D' },
       { i: '04', eyebrow: 'Planeación urbana', title: 'Un simulador 3D para planear la renovación de un barrio', desc: 'Plan Parcial Wanchaq, Cusco: intervenciones lote a lote, simulación de tránsito, misiones y finanzas del plan, con indicadores de calidad de vida antes y después.', id: 'wanchaq', url: 'https://sinergiawanchaq.cuadreb.com/', cta: 'Abrir el simulador' },
@@ -59,7 +59,7 @@ const copy = {
     pause: 'Pause video',
     play: 'Play video',
     films: [
-      { i: '01', eyebrow: 'Digital twin', title: 'A Los Andes building rebuilt from a LiDAR scan', desc: 'The LiDAR point cloud of the ML building and its surroundings, turned into Gaussian splats: a photorealistic model you can explore in the browser, phones included, streamed with levels of detail.', id: 'lidar', url: 'https://sinergialidar.cuadreb.com/movil/?e=edificio_ml_ia', cta: 'Open the 3D model' },
+      { i: '01', eyebrow: 'Digital twin', title: 'A Los Andes building rebuilt from a LiDAR scan', desc: 'The LiDAR point cloud of the ML building and its surroundings, turned into Gaussian splats: a photorealistic model you can explore in the browser, phones included, streamed with levels of detail.', id: 'lidar', url: 'https://sinergialidar.cuadreb.com/movil/?e=edificio_ml_ia', cta: 'Open the 3D model', credit: 'LiDAR scan credits: Universidad de los Andes · GeoIngenIA Lab' },
       { i: '02', eyebrow: 'Inspection robotics', title: 'Humanoid robots trained to inspect buildings', desc: 'Unitree G1 trained with reinforcement learning in Isaac Lab: walking, fall recovery and tests in a photorealistic office.', id: 'robot', url: '#laboratorio', cta: 'See the tests' },
       { i: '03', eyebrow: 'City', title: 'All of Bogotá in 3D from open data', desc: '1.77 million buildings, water network, trees and transit integrated in a web viewer built on WebGL and WebGPU.', id: 'bogota3d', url: 'https://sinergiabogota3d.cuadreb.com/', cta: 'Open Bogotá 3D' },
       { i: '04', eyebrow: 'Urban planning', title: 'A 3D simulator to plan the renewal of a neighbourhood', desc: 'Partial Plan Wanchaq, Cusco: lot-by-lot interventions, traffic simulation, planning missions and plan finances, with quality-of-life indicators before and after.', id: 'wanchaq', url: 'https://sinergiawanchaq.cuadreb.com/', cta: 'Open the simulator' },
@@ -304,6 +304,7 @@ function Film({ lang, n, onOpen }: { lang: Lang; n: number; onOpen: (id: string)
           <a className="ap-link ap-link-w" href={f.url} target={f.url.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
             {f.cta} {f.url.startsWith('http') ? '↗' : '›'}
           </a>
+          {'credit' in f && <p className="ap-film-credit">{f.credit}</p>}
         </motion.div>
       </div>
     </div>
